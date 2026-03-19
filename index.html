@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Hand Gesture to Text</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Background Ambient Gradients -->
+    <div class="ambient-bg shape-1"></div>
+    <div class="ambient-bg shape-2"></div>
+
+    <div class="app-container">
+      
+      <!-- Fading History Sidebar -->
+      <aside class="history-sidebar glass-panel">
+        <header>
+          <h2>Conversation Log</h2>
+          <div class="status-indicator">
+            <span id="cnn-status-dot" class="dot loading"></span>
+            <span id="cnn-status-text">Loading Model...</span>
+          </div>
+        </header>
+        <div class="history-content" id="history-list">
+          <!-- Text bubbles will be injected here -->
+        </div>
+      </aside>
+
+      <!-- Main Video Area -->
+      <main class="video-section">
+        <div class="video-container glass-panel">
+          <video id="webcam-feed" autoplay playsinline muted></video>
+          <canvas id="gesture-canvas"></canvas>
+          
+          <div class="subtitle-overlay" id="live-subtitle">
+            <span class="subtitle-text">Processing...</span>
+          </div>
+        </div>
+
+        <div class="controls glass-panel">
+          <button id="btn-toggle-cam" class="btn primary">Start Camera</button>
+          <p class="hint">Ensure good lighting for hand tracking and recognition.</p>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
